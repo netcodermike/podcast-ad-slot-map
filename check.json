@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "app.mjs"
+  ],
+  "expected": {
+    "breaks": [
+      120,
+      360
+    ],
+    "score": 13
+  }
+}
