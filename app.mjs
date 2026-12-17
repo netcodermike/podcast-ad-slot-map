@@ -19,14 +19,16 @@ export function analyze({duration, ad_seconds, minimum_gap, breaks}) {
       else high=mid;
     }
     const include = best[low].score + priority;
+    if (!Number.isSafeInteger(include)) throw Error("Total priority exceeds the safe integer range");
     best.push(include > best[i].score ? {score:include,breaks:[...best[low].breaks,start]} : best[i]);
   }
-  return best.at(-1);
+  const selected = best.at(-1);
+  return {...selected, adSeconds: selected.breaks.length * ad_seconds};
 }
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2
